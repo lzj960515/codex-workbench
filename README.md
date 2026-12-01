@@ -70,6 +70,7 @@ python3 scripts/install.py --skills-mode copy --agents-mode copy
 | [`writing-for-humans`](skills/writing-for-humans/) | 撰写和修改面向人的内容，按读者与用途组织信息，讲清事实、原因、结果和下一步。 |
 | [`knowledge-maintenance`](skills/knowledge-maintenance/) | 研究和持续维护有来源依据的知识，统一资料摄取、Wiki 修订、源码研究与独立变更记录。 |
 | [`diagramming`](skills/diagramming/) | 创建和维护业务流程图、架构图与思维导图，讲清条件、路径、边界和业务理由，按阅读用途交付可编辑源图或图片。 |
+| [`website-building`](skills/website-building/) | 建设网站，规划站点与页面叙事，形成品牌视觉、核心功能展示、内容管理、SEO、测量和上线验收。 |
 
 `diagramming` 统一原 `drawio` 与 `mindmap`；共用的图型选择、来源、制作与交付方法集中维护，业务图与脑图设计按需读取。读取、生成和结构检查使用包内脚本；PNG 导出需要 draw.io Desktop，原生显示检查使用当前环境的界面工具。安装器更新时将两个旧托管链接切换到新入口。采用依据见[图解能力整合记录](docs/changes/2026-11-19-diagramming-215b3d9e.md)。
 

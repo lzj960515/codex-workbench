@@ -1,0 +1,4 @@
+interface:
+  display_name: "网站建设"
+  short_description: "从产品目标、站点结构、页面叙事和品牌视觉推进到 SEO、测量与上线验收"
+  default_prompt: "使用 $website-building 规划并完成这个网站，先核实产品、用户和主要动作，再设计页面关系与阅读顺序，完成适用的视觉、SEO、测量和上线验证。"
