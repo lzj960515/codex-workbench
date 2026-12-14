@@ -1,4 +1,4 @@
 interface:
   display_name: "网站建设"
-  short_description: "从产品目标、站点结构、页面叙事和品牌视觉推进到 SEO、测量与上线验收"
-  default_prompt: "使用 $website-building 规划并完成这个网站，先核实产品、用户和主要动作，再设计页面关系与阅读顺序，完成适用的视觉、SEO、测量和上线验证。"
+  short_description: "规划与经营网站，从长尾搜索、渠道分发和首次使用追踪到付费收入"
+  default_prompt: "使用 $website-building 结合现有网站和目标，选择建站或增长任务，核实证据、完成实施并说明如何验收。"
