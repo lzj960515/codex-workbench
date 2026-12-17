@@ -1,71 +1,31 @@
-# Domain Modeling
+# 领域澄清与决策记录
 
-Actively build and sharpen the project's domain model as you design. This is the *active* discipline: challenging terms, inventing edge-case scenarios, and writing the glossary and decisions down the moment they crystallise. (Merely *reading* `CONTEXT.md` for vocabulary is not this skill: that's a one-line habit any skill can do. This skill is for when you're changing the model, not just consuming it.)
+听到相同的词，先看各方据此会做什么。只有不同理解会改变行为、权限、数据解释或验收时，才需要把分歧拿出来讨论。
 
-## File structure
+## 对照一个会改变结果的场景
 
-Use the project's existing glossary, domain documents, and decision records as the authoritative homes. In this reference, `CONTEXT.md` names that glossary role, and `docs/adr/` names the decision-record role. Follow the project's document ownership; use the structures below when those homes do not exist.
+例如，运营说“预约已取消”，场地方说“名额还没释放”。调出对应的记录，沿着请求、处理结果和用户能看到的状态核对。
 
-Most repos have a single context:
+| 核对点 | 要查清的问题 |
+| --- | --- |
+| 操作对象 | 一次预约包含两个人时，取消的是哪一个名额？ |
+| 生效时机 | 提交申请、场地方确认和名额重新可订分别发生在什么时候？ |
+| 结果使用方 | 顾客看哪项状态安排出行，候补名单按哪项结果递补？ |
+| 例外 | 场地方已确认、通知发出失败，哪些事实仍然成立？ |
 
-```
-/
-├── CONTEXT.md
-├── docs/
-│   └── adr/
-│       ├── 0001-event-sourced-orders.md
-│       └── 0002-postgres-for-write-model.md
-└── src/
-```
+先用真实业务记录和已有规则回答这些问题。再用一个边界实例试读定义，检查读者能否判断该例属于哪个概念。构造的例子用来发现歧义，实际支持范围另查契约。
 
-If a `CONTEXT-MAP.md` exists at the root, the repo has multiple contexts. The map points to where each one lives:
+## 给词找到归属
 
-```
-/
-├── CONTEXT-MAP.md
-├── docs/
-│   └── adr/                          ← system-wide decisions
-├── src/
-│   ├── ordering/
-│   │   ├── CONTEXT.md
-│   │   └── docs/adr/                 ← context-specific decisions
-│   └── billing/
-│       ├── CONTEXT.md
-│       └── docs/adr/
-```
+沿用项目已有的业务词汇。两个名称指向同一对象、行为和有效期时，选常用名称，把另外一个作为检索别名。同一个词对应不同结果时，用动作和对象区分，例如“取消申请”和“名额释放”。两个团队各有稳定叫法时，记清交接时传递的事实，保留各自的内部含义。
 
-Create files lazily: only when you have something to write. If no `CONTEXT.md` exists, create one when the first term is resolved. If no `docs/adr/` exists, create it when the first ADR is needed.
+检查代码和文档是否讲的是同一件事。若字段名与业务含义冲突，在讨论稿写出当前行为、影响和待确认的解释。涉及改名、迁移或数据含义调整时，先列出写入方、读取方、历史数据和恢复路径，再按授权范围推进。
 
-## During the session
+## 把结论放回使用它的地方
 
-### Challenge against the glossary
+- 已有定义的修订写到所属文档。需要新建术语表时，见[业务词汇记录](CONTEXT-FORMAT.md)。
+- 当前做法背后有重要取舍时，按[决定记录](ADR-FORMAT.md)判断是否值得单独保存理由。
+- 尚在比较的方案留在讨论稿或已有决策地图中。区分目前实际发生的行为、已确认的未来规则和仍在核实的假设。
+- 项目有业务地图维护流程时，先提交概念变化的依据和受影响关系，沿该流程更新。仅调整代码组织时保留原有业务关系。
 
-When the user uses a term that conflicts with the existing language in `CONTEXT.md`, call it out immediately. "Your glossary defines 'cancellation' as X, but you seem to mean Y. Which is it?"
-
-### Sharpen fuzzy language
-
-When the user uses vague or overloaded terms, propose a precise canonical term. "You're saying 'account': do you mean the Customer or the User? Those are different things."
-
-### Discuss concrete scenarios
-
-When domain relationships are being discussed, stress-test them with specific scenarios. Invent scenarios that probe edge cases and force the user to be precise about the boundaries between concepts. Treat them as questions testing the model; record any resulting scope change only when the user adopts it.
-
-### Cross-reference with code
-
-When the user states how something works, check whether the code agrees. If you find a contradiction, surface it: "Your code cancels entire Orders, but you just said partial cancellation is possible. Which is right?"
-
-### Update CONTEXT.md inline
-
-When a term is resolved, capture it right there in the current discussion record or its owning glossary. Distinguish current business facts from decisions about a future design. Use [CONTEXT-FORMAT.md](./CONTEXT-FORMAT.md) when a glossary needs creating. For a project using Semantic Atlas, retain proposed changes with their evidence for its established candidate and maintenance workflow; the discussion does not directly rewrite the canonical map.
-
-`CONTEXT.md` should be totally devoid of implementation details. Do not treat `CONTEXT.md` as a spec, a scratch pad, or a repository for implementation decisions. It is a glossary and nothing else.
-
-### Offer ADRs sparingly
-
-Only offer to create an ADR when all three are true:
-
-1. **Hard to reverse**: the cost of changing your mind later is meaningful
-2. **Surprising without context**: a future reader will wonder "why did they do it this way?"
-3. **The result of a real trade-off**: there were genuine alternatives and you picked one for specific reasons
-
-If any of the three is missing, skip the ADR. Use the format in [ADR-FORMAT.md](./ADR-FORMAT.md).
+只读讨论直接给出澄清结果和建议归属。获得相应写入授权后，更新已有记录并让其他文档指向该处。

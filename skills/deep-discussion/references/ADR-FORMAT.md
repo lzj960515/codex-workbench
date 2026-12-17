@@ -1,47 +1,25 @@
-# ADR Format
+# 决定记录
 
-Follow the project's existing decision-record location and numbering. Without an established convention, ADRs live in `docs/adr/` and use sequential numbering: `0001-slug.md`, `0002-slug.md`, etc.
+考虑接手者几个月后看到现状会提出什么修改。若存在现实可行的替代方案，选择理由又很难从实现还原，且改回去代价高，值得单独保存这次取舍。普通命名调整、短期排期和已有规则能直接解释的选择，沿用工作记录即可。
 
-Create the `docs/adr/` directory lazily: only when the first ADR is needed.
+## 示例
 
-## Template
+> **已发出的对账单保留出具时的金额**
+>
+> 客户按收到的账单核销款项。后来发生的退款计入下一期调整项，保留原账单金额。这样双方可以按原凭证核对。按最新流水重算更方便展示实时余额，却会让同一编号对应不同金额。实时余额另在账户页展示。
 
-```md
-# {Short title of the decision}
+这条记录保留了重算方案为何被放弃。未来有人提议统一两处金额时，可以先核对核销方式有没有变化。
 
-{1-3 sentences: what's the context, what did we decide, and why.}
-```
+## 落笔时回答三个问题
 
-That's it. An ADR can be a single paragraph. The value is in recording *that* a decision was made and *why*, not in filling out sections.
+1. 在什么约束下，谁确认了哪项选择，适用于哪些对象？能链接到确认记录或规则时，给出位置。
+2. 最有竞争力的另一个方案会带来什么？哪些实际后果使团队为当前选择接受了相应代价？
+3. 哪个条件改变后值得重新讨论？若有后续影响，指出需要同步的使用方和验收点。
 
-## Optional sections
+标题直接写结论。简短决定可以合成一段。没有正式确认的内容留在讨论稿，或按项目约定标为提议。
 
-Only include these when they add genuine value. Most ADRs won't need them.
+## 保存与替换
 
-- **Status** frontmatter (`proposed | accepted | deprecated | superseded by ADR-NNNN`): useful when decisions are revisited
-- **Considered Options**: only when the rejected alternatives are worth remembering
-- **Consequences**: only when non-obvious downstream effects need to be called out
+优先更新现有决定记录。需要新建且已有写入授权时，按所属领域的目录、命名和编号规则保存。项目尚无惯例时，首份使用 `docs/adr/0001-简短主题.md`，后续取现有最大序号加一。跨领域决定放在共同维护的位置，各使用方引用同一份记录。
 
-## Numbering
-
-Scan `docs/adr/` for the highest existing number and increment by one.
-
-## When to offer an ADR
-
-All three of these must be true:
-
-1. **Hard to reverse**: the cost of changing your mind later is meaningful
-2. **Surprising without context**: a future reader will look at the code and wonder "why on earth did they do it this way?"
-3. **The result of a real trade-off**: there were genuine alternatives and you picked one for specific reasons
-
-If a decision is easy to reverse, skip it: you'll just reverse it. If it's not surprising, nobody will wonder why. If there was no real alternative, there's nothing to record beyond "we did the obvious thing."
-
-### What qualifies
-
-- **Architectural shape.** "We're using a monorepo." "The write model is event-sourced, the read model is projected into Postgres."
-- **Integration patterns between contexts.** "Ordering and Billing communicate via domain events, not synchronous HTTP."
-- **Technology choices that carry lock-in.** Database, message bus, auth provider, deployment target. Not every library: just the ones that would take a quarter to swap out.
-- **Boundary and scope decisions.** "Customer data is owned by the Customer context; other contexts reference it by ID only." The explicit no-s are as valuable as the yes-s.
-- **Deliberate deviations from the obvious path.** "We're using manual SQL instead of an ORM because X." Anything where a reasonable reader would assume the opposite. These stop the next engineer from "fixing" something that was deliberate.
-- **Constraints not visible in the code.** "We can't use AWS because of compliance requirements." "Response times must be under 200ms because of the partner API contract."
-- **Rejected alternatives when the rejection is non-obvious.** If you considered GraphQL and picked REST for subtle reasons, record it; otherwise someone will suggest GraphQL again in six months.
+决定发生实质变化时，在新记录中注明替代关系和生效范围，从旧记录链接到新决定。保留当时的约束和理由，便于判断历史行为。

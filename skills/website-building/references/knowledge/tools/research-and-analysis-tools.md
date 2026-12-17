@@ -8,7 +8,7 @@
 
 - 关键词；
 - 精确标题查询 `intitle:"关键词"`；
-- 收录查询 `site:domain.com`，再选择最近 24 小时或最近 7 天。
+- 收录查询 `site:site.example`，再选择最近 24 小时或最近 7 天。
 
 ### 输出
 
@@ -37,7 +37,7 @@
 
 ## Google Trends
 
-入口：`https://trends.google.com/trends/explore`
+打开“探索”，选择要比较的关键词及市场。
 
 ### 输入
 
@@ -73,8 +73,6 @@
 
 ## AITDK
 
-入口：`https://aitdk.com` 浏览器插件。
-
 ### 搜索结果研究
 
 1. 安装浏览器插件；
@@ -104,7 +102,7 @@
 ### 查看来源与去向
 
 - 输入社交平台跳转子域名，查看出站网站；
-- 输入 `checkout.stripe.com`，查看带来结账访问的网站；
+- 查询 Stripe 结账页所在的子域名，查看哪些网站带来了结账访问。
 - 查看哪些网站给 Memberstack 等基础服务带来流量，再研究使用这些服务的产品。
 
 ### 字段解释案例
@@ -114,7 +112,7 @@
 
 鼠标移到字段提示上读取平台说明，再解释数值。
 
-`volleyball legends codes` 的月均搜索量为 130 万；`beebom.com` 12 个月从该词获得 990 万搜索点击，`progameguides.com` 获得 80.8 万。
+例如，同一个游戏兑换码查询的月均搜索量为 130 万。两家攻略网站在 12 个月内分别获得 990 万和 80.8 万次搜索点击。比较点击份额时先把搜索量与点击量换算到相同周期。
 
 ## Semrush 与 Keyword Planner
 
@@ -130,12 +128,12 @@
 
 ## Ahrefs
 
-### 免费入口
+### 按调研问题选择工具
 
-- Backlink Checker：`https://ahrefs.com/backlink-checker/`
-- Keyword Generator：`https://ahrefs.com/keyword-generator/`
-- Traffic Checker：`https://ahrefs.com/traffic-checker/`
-- Top Trending：`https://ahrefs.com/top#trending`
+- 用 Backlink Checker 查看链接来源和目标页。
+- 用 Keyword Generator 扩展关键词。
+- 用 Traffic Checker 比较访问量估算。
+- 用 Top Trending 筛选近期增长的站点。
 
 ### Spam 引荐域初筛
 
@@ -173,14 +171,7 @@ DR 与真实搜索流量分开查看。外链候选优先检查真实搜索流�
 - AI 同时读取 GSC、页面抓取结果和知识库；
 - 输出针对具体网站的改进建议。
 
-## SEO Agent 与浏览器插件
-
-入口：
-
-- `https://seo.web.cafe/chat/`
-- `https://seo.web.cafe/extension/`
-- `https://seo.web.cafe/referring/`
-- `https://seo.web.cafe/api/#data-service`
+## 用 AI 和浏览器插件检查页面
 
 ### 学习闭环
 
@@ -197,14 +188,9 @@ DR 与真实搜索流量分开查看。外链候选优先检查真实搜索流�
 - Agent 可以实际打开页面、检查搜索结果和执行已登录工具；
 - 也可以通过中转服务让云端 Agent 控制本地插件。
 
-## 新词、新站和网站数据服务
+## 查询关键词、网站和收入数据
 
-四个入口：
-
-1. 新词发现；
-2. 新站发现；
-3. 网站发现；
-4. 收入数据。
+按调研目标选择数据服务，分别查询新出现的关键词、近期上线的站点、同类网站和收入估算。
 
 API 读取流程：
 
@@ -229,9 +215,8 @@ Google Ads 月量用于校准关键词工具的平均值和 Trends 相对曲线�
 
 ## 域名与 DNS
 
-- `https://tld-list.com/`：比较后缀价格；
-- `https://www.nslookup.io/`：查询 DNS 记录；
-- `https://query.domains`：查询可注册后缀。
+1. 在域名注册商查询可用名称，比较不同后缀的首年价和续费价。
+2. 使用 DNS 查询工具核对域名的实际解析记录。
 
 ## 日志与错误监控
 
@@ -242,13 +227,11 @@ Google Ads 月量用于校准关键词工具的平均值和 Trends 相对曲线�
 
 ## Google Analytics MCP
 
-入口：`https://developers.google.com/analytics/devguides/MCP`
-
 - 输入：已关联的 Google Analytics 数据；
 - 交互：通过 AI 对话询问流量、页面和转化；
 - 输出：网站数据分析与问题线索。
 
-当前知识只包含入口和用途，具体字段需要在实际账号中继续确认。
+使用前核对当前账号可访问的媒体资源、维度和指标。
 
 ## Bing Topics Portfolio
 
@@ -290,9 +273,7 @@ Google Ads 月量用于校准关键词工具的平均值和 Trends 相对曲线�
 
 用于研究社交流量、支付流量和新站列表时，批量补充当前页面域名的注册时间。调用外部 Worker 或 API 时保存依赖边界、限速和错误状态；缺少完整脚本时保留工具需求，避免传播截断代码。
 
-### 搜索模拟器
-
-入口：`https://new.web.cafe/search-simulator/`
+### 模拟页面检索与排序
 
 1. 放入自己页面和真实排名页。
 2. 抓取 HTML，查看原始信息与提取信息。
@@ -303,31 +284,27 @@ Google Ads 月量用于校准关键词工具的平均值和 Trends 相对曲线�
 
 页面只有前端功能、正文等 JS 执行后才出现时，可能进入不了候选集。正文经验量为至少 600～800 词，较完整页面可到 1,200～1,600 词；数字按具体需求验证。
 
-### 页面军师与 On-page Audit
+### 检查页面与查询意图是否一致
 
-- `https://seo.web.cafe/review/`：输入任意页面，推断目标关键词、当前表现和改进空间，适合首页整体诊断。
-- `https://seo.web.cafe/audit/`：输入页面和指定词，检查 On-page 达标情况。
-- 两者部分重叠；前者回答“页面在做什么、问题在哪里”，后者回答“页面对指定词是否达标”。
+- 先看标题、正文和主要操作，写出页面实际回答的问题。再对照 GSC，找出获得展示和点击的查询。
+- 已有目标词时，比较搜索结果中的页面类型、内容与功能，找出当前页面缺少的部分。
 
-### 需求翻译器与需求挖掘机
+### 从产品功能寻找关键词和竞品
 
-- 需求翻译器把产品功能改写为用户可能搜索的词，用于从功能反推关键词。
-- `https://seo.web.cafe/mine/` 接收一个词或网站，扩展相关词和同类站并生成调查报告。
-- 报告中的站点继续用于查外链、发现上线时间短且流量高的学习对象，以及筛相对较弱的竞争者。
+- 用目标用户描述任务的方式改写产品功能，得到候选搜索词。
+- 从搜索下拉和相关查询扩展词表，按自然搜索结果收集同类站点。
+- 比较外链、上线时间和流量，找出增长快的新站与竞争较弱的页面。
 
-### 外链价值、域名档案与娱乐估值
+### 评估链接位置与域名历史
 
-- `https://seo.web.cafe/backlink/`：输入 URL，估算具体链接位价值；用于比较拟购链接和自有站对外报价。
-- `https://seo.web.cafe/history/`：查询域名过往使用档案，识别黑历史。
-- `https://seo.web.cafe/worth/`：只作娱乐，结果不进入交易估值。
+- 根据来源页的主题、真实访问量和链接位置比较报价。
+- 查看历史网页存档，检查域名过去的用途和风险记录。自动估值仅供参考，交易估值需另行核实。
 
 ### 收入和 App 研究工具
 
-- `trustmrr.com`：查网站收入案例。
-- `whatsthe.app`：查 App 收入。
-- `appark.ai`：查 App 各地区收入。
-- Similarweb 查询 `apps.apple.com` 的 Paid Search 后，从 App Store URL 取数字 ID，再到 Sensor Tower 核对产品、下载和收入估算。
-- 所有数字保留平台估算口径。
+- 研究网站收入时，先区分已核实的收入与第三方估算。
+- 在 Similarweb 查看 App Store 的付费搜索流量，从产品地址提取数字 ID，再到 Sensor Tower 核对产品及各地区的下载和收入估算。
+- 记录平台、地区、时间范围与估算口径。
 
 ### Semrush AI Visibility
 
@@ -339,7 +316,7 @@ Google Ads 月量用于校准关键词工具的平均值和 Trends 相对曲线�
 
 ### GSC URL 实时检查辅助
 
-页面修复后可用 `trueurl.com` 等入口确认真实响应，再对照 GSC Live Test。实时 URL 正常而 GSC 仍显示旧错误时，保留重新抓取窗口。
+页面修复后，检查实际请求的状态码和重定向路径，再对照 GSC 的实时网址测试。实时检查正常而索引报告仍显示旧错误时，等待重新抓取后再复查。
 
 ### AI 无头浏览器 `agent-browser`
 
@@ -353,10 +330,9 @@ Google Ads 月量用于校准关键词工具的平均值和 Trends 相对曲线�
 - TrendsBar 可批量打开关键词、限制并发、配置多个比例尺词；Side Panel 可按多个时间与地区同时展示。
 - TrendBatch 支持批量窗口、CSV、时间与地区。
 
-## Stripe 入站榜
+## 分析 Stripe 结账页的引荐流量
 
-- `seo.web.cafe/referring/` 按 Change 找增长站；`trend.html` 看多月；`website.html?domain=` 查单站并前后翻页。
-- Total Visits 标注为 Checkout 入站访问，成功订单另行统计。
+按引荐访问量的变化筛选增长站点，再看单站连续多月的趋势。结账页的访问量、网站总访问量和成功订单分开统计。
 
 ## 游戏工具
 

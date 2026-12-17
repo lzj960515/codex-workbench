@@ -340,7 +340,7 @@ Core 更新后排名下降，研究上升页面并改进自身页面。Spam 更�
 
 ## 十七、赞助推广的三步初筛
 
-先核实投放授权、渠道规则和受众。遵照 [Google 链接垃圾政策](https://developers.google.com/search/docs/essentials/spam-policies#link-spam)，商业链接标记 sponsored 或 nofollow。支出以可归属访问、交付、贡献和回收期衡量。下列筛法用于调查历史案例，site: 为抽样线索。
+先核实投放授权、渠道规则和受众。商业链接标记 sponsored 或 nofollow。支出以可归属访问、交付、贡献和回收期衡量。下列筛法用于调查历史案例，site: 为抽样线索。
 
 1. 用 AITDK 查看搜索流量及占比；
 2. 查看带来搜索流量的词，只有品牌词时跳过；
@@ -508,11 +508,11 @@ GSC 查询：
 
 ## 二十三、补充页面与迁移规则
 
-### Schema.org 类型与验证
+### 结构化数据类型与验证
 
 - 通用类型：`Article`、`Organization`、`WebSite`、`BreadcrumbList`、`FAQPage`、`HowTo`、`Person`、`ImageObject`。
 - 专属类型：`JobPosting`、`Dataset`、`DiscussionForumPosting`、`Quiz`、`MathSolver`、`SoftwareApplication`、`Event`。
-- AI 生成复杂 Schema 后，结合 Schema.org 文档、Google Rich Results Test 和 Schema Markup Validator 检查。
+- AI 生成复杂结构化数据后，用 Schema Markup Validator 检查类型和属性，再用 Google Rich Results Test 验证富媒体搜索结果资格。
 
 ### DMCA 换域名与搜索迁移
 

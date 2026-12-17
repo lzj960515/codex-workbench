@@ -37,14 +37,3 @@ AI 搜索可能把用户问题拆成多次检索，选择来源后组织答案�
 需要量化收益时按 [测量与收入](measurement.md) 核对 AI 引荐会话、落地页、有效任务与正式成交。浏览器插件分数、爬虫访问量和人工测试提及均按各自用途记录。
 
 交付按三类组织：已证实影响理解或访问的问题、可改善答案质量的内容、证据不足的可选项。完成本次必要处理后，用页面读回和实际渠道数据验证；索引和推荐状态如实报告。
-
-## 官方与方法来源
-
-使用时复核现行说明，以下机制在 2026-10-20 查阅：
-
-- [OpenAI 爬虫](https://developers.openai.com/api/docs/bots)
-- [Google AI 搜索功能与网站](https://developers.google.com/search/docs/appearance/ai-features)
-- [Google Organization](https://developers.google.com/search/docs/appearance/structured-data/organization)
-- [Google 站点名称](https://developers.google.com/search/docs/appearance/site-names)
-- [Google 结构化数据通用准则](https://developers.google.com/search/docs/appearance/structured-data/sd-policies)
-- [GEO 研究论文](https://arxiv.org/html/2311.09735v3)：研究指标与实验条件用于解释其结论的适用范围。
