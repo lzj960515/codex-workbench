@@ -1,62 +1,22 @@
-# CONTEXT.md Format
+# 业务词汇记录
 
-Use the existing project glossary and its format first. The structures below are defaults for a project without an established glossary.
+一条定义应支持读者判定一个新例子。选用团队在业务沟通中会说的词，交代适用范围、成立条件和容易混淆的邻近概念。只有实际存在别名时才列出别名。
 
-## Structure
+## 示例
 
-```md
-# {Context Name}
+下面演示一个共享空间的预约规则。示例中的条件只用于说明写法。
 
-{One or two sentence description of what this context is and why it exists.}
+| 术语 | 怎样判断 | 容易混淆的情形 |
+| --- | --- | --- |
+| 候补申请 | 在某一场次满员后登记的参加意愿 | 排到第一位时仍需等待空位 |
+| 占位 | 一个名额已留给指定申请人，其他人暂时无法选择 | 付款期限内也可能处于占位状态 |
+| 名额释放 | 原来占用的名额已可分配给下一人 | 取消申请尚待确认时，原名额继续保留 |
 
-## Language
+这里的“一个场次”可以有多份候补申请。若同一个人能申请多个场次，描述关系时保留场次这个限定。读者拿到一份申请后，应当能说清它现在对剩余名额有何影响。
 
-**Order**:
-{A one or two sentence description of the term}
-_Avoid_: Purchase, transaction
+## 修订步骤
 
-**Invoice**:
-A request for payment sent to a customer after delivery.
-_Avoid_: Bill, payment request
-
-**Customer**:
-A person or organization that places orders.
-_Avoid_: Client, buyer, account
-```
-
-## Rules
-
-- **Be opinionated.** When multiple words exist for the same concept, pick the best one and list the others under `_Avoid_`.
-- **Keep definitions tight.** One or two sentences max. Define what it IS, not what it does.
-- **Only include terms specific to this project's context.** General programming concepts (timeouts, error types, utility patterns) don't belong even if the project uses them extensively. Before adding a term, ask: is this a concept unique to this context, or a general programming concept? Only the former belongs.
-- **Group terms under subheadings** when natural clusters emerge. If all terms belong to a single cohesive area, a flat list is fine.
-
-## Single vs multi-context repos
-
-**Single context (most repos):** One `CONTEXT.md` at the repo root.
-
-**Multiple contexts:** A `CONTEXT-MAP.md` at the repo root lists the contexts, where they live, and how they relate to each other:
-
-```md
-# Context Map
-
-## Contexts
-
-- [Ordering](./src/ordering/CONTEXT.md): receives and tracks customer orders
-- [Billing](./src/billing/CONTEXT.md): generates invoices and processes payments
-- [Fulfillment](./src/fulfillment/CONTEXT.md): manages warehouse picking and shipping
-
-## Relationships
-
-- **Ordering → Fulfillment**: Ordering emits `OrderPlaced` events; Fulfillment consumes them to start picking
-- **Fulfillment → Billing**: Fulfillment emits `ShipmentDispatched` events; Billing consumes them to generate invoices
-- **Ordering ↔ Billing**: Shared types for `CustomerId` and `Money`
-```
-
-The skill infers which structure applies:
-
-- If `CONTEXT-MAP.md` exists, read it to find contexts
-- If only a root `CONTEXT.md` exists, single context
-- If neither exists, check the project's existing domain documents or map for the owning glossary; create a root `CONTEXT.md` lazily only when no owner exists and a stable term is resolved
-
-When multiple contexts exist, infer which one the current topic relates to. If unclear, ask.
+1. 先查现有术语表和业务文档。若有 `CONTEXT-MAP.md`，沿其中的职责说明找到定义方。多个领域共同使用的词，按谁有权决定它何时成立来定位。归属确有歧义时，向负责人核实。
+2. 在对应位置写下“术语、适用范围、判定条件、边界例子”。简单概念一句话即可。必要时补充同义词、数量关系以及与其他术语的联系。相同定义只维护一次。
+3. 项目缺少既有载体且已确定需要长期复用时，单一领域可在根目录使用 `CONTEXT.md`。多个独立领域可在各自目录维护同名文件，根目录的 `CONTEXT-MAP.md` 只列职责、链接和跨领域传递的业务事实。
+4. 用一个符合条件的实例和一个相近的反例核对定义。技术字段、接口和选型理由留在各自的设计材料中。仍有争议的含义继续在讨论稿中比较。

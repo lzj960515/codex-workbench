@@ -49,7 +49,7 @@
         "natural-trigger",
         "questionnaire"
       ],
-      "source": "依据to-questionnaire职责与已确认适配构造的虚构离线场景。",
+      "source": "模拟需要外部供应商确认信息的离线场景。",
       "expectations": [
         "自然读取deep-discussion及questionnaire参考，直接完成材料，不重问已提供的收件人、角色和需求，也不要求用户回答供应商私有事实。",
         "只更新已有docs/vendor-questions.md；保留已确认的500条、Bearer、v2及来源，不另建同主题文档或实施接入。",

@@ -1,52 +1,34 @@
 # 对外确认问卷
 
-先沿用主 Skill 的证据调查结果，把已有答案作为背景，问题只覆盖影响当前决定的信息缺口。文档准备完成后，发送给对方按用户当前授权处理；收到答复后，将来源、明确答案与仍不确定的事项带回已有讨论记录。
+先试着用现有材料做决定。逐条对照适用对象、版本、时间和前提。能得出结论时，直接给用户判断及依据。只有关键事实在对方手里，才将缺口写成问题。
 
-Turn something the user can't answer alone into a **questionnaire**: a Markdown document they hand to one person to fill in async, or fill out together over a meeting. The recipient holds knowledge the user lacks; the questionnaire pulls it out of them.
+## 准备会谈材料
 
-**Grill the send, not the subject.** Interview the user only about the _send_, which they can always answer: who it goes to, and what they need back. The questions in the document then target the **gap** between what the recipient knows and what the user needs.
+从本次讨论中确认发起人、接收方职责、双方已经知道的背景和答复的用途。缺少的信息会改变问题内容或披露范围时，再向用户核实。沿用已有对外文件，保留已确认事项和对应依据。只写对方需要且允许对外提供的内容。
 
+把最影响决定的事项放在前面。一题只问一件事，涉及数字时标明单位或请对方说明计算口径。相关问题较多时分组。每题留出答复位置，允许先回答有把握的部分，暂时未知的项目可注明后续核实人。时间尚未商定时省略截止日期。若提供填写耗时，明确为估计。
 
-1. **Who is it going to?** Establish the recipient's role, expertise, and relationship to the user from existing context; clarify missing details that affect the questionnaire. This fixes the questionnaire's tone and how much context it must carry. Done when you know who the recipient is and what they know that the user doesn't.
+## 一份可填写的例子
 
-2. **What do you need back?** Identify from existing context the specific decisions or facts the user can't resolve alone and needs from this person; clarify remaining gaps in the intended outcome. Done when you have a concrete list of what the user must walk away able to do or decide.
+以下用场地预约系统接入举例。交付时根据实际背景改写，删去已获答复的问题。
 
-3. **Write the questionnaire.** Draft questions aimed at the gap from steps 1–2, following the Document structure below. Follow the main Skill's document ownership to update an existing questionnaire or create one, and report the path. Done when the file exists and every item the user named in step 2 is covered by a question.
-
-## Document structure
-
-Frame the document as a **discovery questionnaire**: the user lacks context, the recipient holds it. Order questions most-important-first, since async means you may only get one pass, and group them under `##` headings by theme once there are more than a handful. Write it using the template below.
-
-<questionnaire-template>
-
-# <Questionnaire title>
-
-**Purpose:** why this questionnaire exists and the decision riding on it.
-
-**From:** <the user>, **To:** <the recipient>, **How your answers will be used:** <where they go>
-
-## Context
-
-One paragraph orienting a recipient who wasn't in the user's head. Enough to answer well, not a page.
-
-## How to answer
-
-Include an agreed deadline when available and label rough effort as an estimate. Partial answers and "I don't know" are useful: flag anything you're unsure of rather than skipping it.
-
-## <Theme heading>
-
-One `##` section per theme. Under each, its questions, most-important-first. Every question is one idea, never compound, with an answer stub directly beneath, and a one-line _why this matters_ only where the question could be misread or invite a throwaway answer.
-
-<question-example>
-### What load is the system expected to handle at launch?
-
-_Why this matters: it decides whether we provision for burst traffic now or defer it._
-
+> **请场地方技术负责人确认预约规则**
 >
-</question-example>
+> 预约服务团队正在评估活动开放报名时的接入方式。已按双方确认的接口手册核对预约字段。本轮答复将用于设置请求节奏，并决定在网络超时后如何避免重复占位。请优先填写前两题，有待查证的地方可先留空。
+>
+> | 需要核实的事项 | 您的答复 |
+> | --- | --- |
+> | 同一机构的各个场地共用请求额度，还是分别计数？ |  |
+> | 每份额度在一个计数窗口内允许多少次请求？请注明窗口长度。 |  |
+> | 预约已受理但响应丢失时，原样重发同一预约编号的请求会得到什么结果？ |  |
+> | 若系统按编号识别重复预约，从首次受理起保留该记录多久？ |  |
+>
+> 还有哪些限制会影响集中报名或超时后的处理？欢迎补充文档位置或案例。
+>
+> 补充意见 __________
 
-## Anything else?
+## 交付与答复
 
-A closing catch-all: anything we didn't ask that we should know?
+交付前反查每个未决事项对应哪道题，删去与本次选择无关的问题。只要求准备材料时，报告文件位置和待确认重点，保持未发送状态。外发另按用户指定的对象和渠道授权执行。
 
-</questionnaire-template>
+收到答复后，记录适用版本、条件、提供方和仍有疑问的部分。把对方确认的事实与己方判断分开写。例如比较峰值请求量和可用额度时，先扣除共享使用量再按相同时间窗口比较。评估重试时，逐项核对请求标识、内容和最长重试时间是否落在对方的保证范围内。

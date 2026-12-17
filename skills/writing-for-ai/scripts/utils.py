@@ -1,4 +1,4 @@
-"""Shared utilities for skill-creator scripts."""
+"""Parse Skill metadata for evaluation and packaging."""
 
 from pathlib import Path
 

@@ -7,7 +7,7 @@
 - `AGENTS.md`：用户级偏好、目标与授权边界、修改原则、工程约束及长任务协作规则。
 - `hooks/task-handoff/`：上下文接近压缩时提醒更新任务状态，压缩后提醒恢复工作上下文。
 - `skills/`：自己维护的通用 Skills。
-- `manifests/third-party-skills.json`：第三方 Skills、参考材料及相关项目的来源、版本与修改范围。
+- `manifests/third-party-skills.json`：单独安装的第三方 Skills 与相关项目。
 
 仓库不包含项目业务资料、邮箱联系人、费用统计工具、访问令牌或本机绝对路径。
 
@@ -91,14 +91,3 @@ python3 scripts/install.py --skills-mode copy --agents-mode copy
 | `SessionStart`（`compact`） | 上下文压缩完成后 | 提醒先读取任务状态文件，再结合 Git 状态和差异恢复工作。 |
 
 同一个用户任务只提醒一次；并行工具回调会合并为一次提醒，下一条用户消息开始新的提醒周期。
-
-## 第三方内容
-
-仍由上游维护的第三方 Skills、Codrive 和文档处理 Skills 来源记录在 [`manifests/third-party-skills.json`](manifests/third-party-skills.json)。
-
-`writing-for-ai` 重新编写共同的写作方法，参考 Matt Pocock 的信息组织方法，并沿用本仓库原 `skill-creator` 中基于 Anthropic 版本演化的工程与评测资源。来源与修改范围见[来源清单](manifests/third-party-skills.json)。
-
-Matt Pocock 的追问、领域建模与对外确认问卷方法由 `deep-discussion/references/` 承载；代码设计方法重组到 `software-development/references/design-and-implementation.md`，按真实职责和业务需要使用。`wayfinder` 和 `improve-codebase-architecture` 保留独立入口并适配本体系。来源与逐文件映射见来源清单。
-
-`to-spec` 保留上游的规格模板与原型决策表达，适配自动发现、已有文档归属、确认范围与后续动作授权；`deep-discussion` 和 `wayfinder` 在需要正式规格时按名称使用它。
-

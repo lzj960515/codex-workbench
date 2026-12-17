@@ -1,251 +1,48 @@
 {
   "schemaVersion": 1,
-  "description": "Upstream Skills used alongside Codex Workbench but not redistributed by this repository.",
+  "description": "单独安装的技能名称和使用范围，供安装前核对。",
   "skills": [
     {
       "name": "find-skills",
-      "source": "https://github.com/vercel-labs/skills",
-      "path": "skills/find-skills",
       "scope": "archived"
     },
     {
       "name": "shadcn",
-      "source": "https://github.com/shadcn/ui",
-      "path": "skills/shadcn",
       "scope": "project"
     },
     {
       "name": "ai-sdk",
-      "source": "https://github.com/vercel/ai",
-      "path": "skills/use-ai-sdk",
       "scope": "project"
     },
     {
       "name": "voltagent-best-practices",
-      "source": "https://github.com/voltagent/skills",
-      "path": "skills/voltagent-best-practices",
       "scope": "project"
     },
     {
       "name": "voltagent-docs-bundle",
-      "source": "https://github.com/voltagent/skills",
-      "path": "skills/voltagent-docs-bundle",
       "scope": "project"
     },
     {
       "name": "ai-elements",
-      "source": "https://github.com/vercel/ai-elements",
-      "path": "skills/ai-elements",
       "scope": "project"
     },
     {
       "name": "e2b-sandbox",
-      "source": "https://github.com/computesdk/sandbox-skills",
-      "path": "skills/e2b-sandbox",
       "scope": "archived"
     },
     {
       "name": "agently-mail",
-      "source": "https://agent.qq.com/.well-known/skills/agently-mail/SKILL.md",
-      "path": "SKILL.md",
       "scope": "archived"
     }
   ],
   "relatedProjects": [
     {
       "name": "Codrive",
-      "source": "https://github.com/lzj960515/codrive",
       "skills": [
         "codrive-control",
         "codrive-forge",
         "codrive-task",
         "codrive-work"
-      ]
-    }
-  ],
-  "officialBundles": [
-    {
-      "name": "Anthropic artifact Skills",
-      "source": "https://github.com/anthropics/skills",
-      "skills": [
-        "docx",
-        "pdf",
-        "pptx",
-        "xlsx"
-      ],
-      "note": "Obtain these Skills from their official distribution. Their implementation is not copied here."
-    }
-  ],
-  "bundledSkills": [
-    {
-      "name": "writing-for-ai",
-      "source": "https://github.com/mattpocock/skills",
-      "revision": "3cca18b368ae95cdbdebbff572ccafa662551015",
-      "path": "skills/productivity/writing-for-agents",
-      "localPath": "skills/writing-for-ai",
-      "modifications": [
-        "重新编写面向 AI 的内容与知识写作方法，整合原 skill-builder、skill-creator 和 writing-for-agents 的职责。",
-        "保留上游的信息层级、读取入口、就近组织与单一来源方法，采用中文重组表达，原文不再逐字分发。",
-        "Skill 封装、规则文档和信息组织方法按需读取，名称与 description 覆盖 Skill、AGENTS.md、CLAUDE.md、提示词与供 AI 查阅的文档。",
-        "沿用本仓库原 skill-creator 的工程、评测工具及回归用例，新增代表性写作场景。"
-      ],
-      "additionalSources": [
-        {
-          "source": "https://github.com/anthropics/skills",
-          "path": "skills/skill-creator",
-          "note": "工具与评测资源沿用本仓库原 skill-creator 中持续演化的版本；未记录该来源的固定提交。"
-        },
-        {
-          "source": "https://github.com/lzj960515/codex-workbench",
-          "note": "统一主稿、参考资料及本地工具修改由本仓库维护。"
-        }
-      ]
-    },
-    {
-      "name": "to-spec",
-      "source": "https://github.com/mattpocock/skills",
-      "revision": "3cca18b368ae95cdbdebbff572ccafa662551015",
-      "path": "skills/engineering/to-spec",
-      "localPath": "skills/to-spec",
-      "modifications": [
-        "Preserves the seven-section specification template, implementation-decision categories, and prototype decision snippets.",
-        "Enables natural-language invocation and creation or revision from existing conversations and linked decision records.",
-        "Uses existing document ownership and explicit draft status instead of setup dependencies, automatic tracker publication, or ready-for-agent labels.",
-        "Constrains stories and acceptance criteria to confirmed decisions and existing contracts; records reuse evidence and explicit data-model approval separately from proposals and prototype artifacts.",
-        "Selects evidence-based public testing boundaries without a fixed count or routine user approval; deep-discussion and wayfinder invoke this skill by name."
-      ]
-    },
-    {
-      "name": "prototype",
-      "source": "https://github.com/mattpocock/skills",
-      "revision": "3cca18b368ae95cdbdebbff572ccafa662551015",
-      "path": "skills/engineering/prototype",
-      "localPath": "skills/prototype",
-      "modifications": [
-        "Preserves the upstream SKILL.md, LOGIC.md and UI.md structure, interactive single-file logic demonstrations, and in-context UI variant comparisons.",
-        "Replaces blanket test prohibitions with direct checks proportionate to the experiment, and distinguishes model observations from real-system evidence.",
-        "Gates the complete UI experiment behind explicit development preview while preserving normal page rendering.",
-        "Records observations and actual user decisions in existing records; implementation, commits and external updates follow current task authorization.",
-        "Uses frontend-design by name within the prototype scope and existing design system.",
-        "Disables Codex implicit invocation at the user request; explicit $prototype invocation remains available. No automatic calls are added to deep-discussion or wayfinder."
-      ]
-    }
-  ],
-  "bundledReferences": [
-    {
-      "source": "https://github.com/mattpocock/skills",
-      "revision": "3cca18b368ae95cdbdebbff572ccafa662551015",
-      "files": [
-        {
-          "upstream": "skills/productivity/grilling/SKILL.md",
-          "destination": "skills/deep-discussion/references/grilling.md"
-        },
-        {
-          "upstream": "skills/engineering/domain-modeling/SKILL.md",
-          "destination": "skills/deep-discussion/references/domain-modeling.md"
-        },
-        {
-          "upstream": "skills/engineering/domain-modeling/CONTEXT-FORMAT.md",
-          "destination": "skills/deep-discussion/references/CONTEXT-FORMAT.md"
-        },
-        {
-          "upstream": "skills/engineering/domain-modeling/ADR-FORMAT.md",
-          "destination": "skills/deep-discussion/references/ADR-FORMAT.md"
-        },
-        {
-          "upstream": "skills/engineering/codebase-design/SKILL.md",
-          "destination": "skills/software-development/references/design-and-implementation.md"
-        },
-        {
-          "upstream": "skills/engineering/codebase-design/DEEPENING.md",
-          "destination": "skills/software-development/references/design-and-implementation.md"
-        },
-        {
-          "upstream": "skills/engineering/codebase-design/DESIGN-IT-TWICE.md",
-          "destination": "skills/software-development/references/design-and-implementation.md"
-        },
-        {
-          "upstream": "skills/engineering/wayfinder/SKILL.md",
-          "destination": "skills/wayfinder/SKILL.md"
-        },
-        {
-          "upstream": "skills/engineering/improve-codebase-architecture/SKILL.md",
-          "destination": "skills/improve-codebase-architecture/SKILL.md"
-        },
-        {
-          "upstream": "skills/engineering/improve-codebase-architecture/HTML-REPORT.md",
-          "destination": "skills/improve-codebase-architecture/HTML-REPORT.md"
-        },
-        {
-          "upstream": "skills/engineering/setup-matt-pocock-skills/issue-tracker-local.md",
-          "destination": "skills/wayfinder/references/local-tracker.md"
-        }
-      ],
-      "modifications": [
-        "Grilling and domain modeling become references of deep-discussion, with existing document ownership and collaboration rules.",
-        "Codebase Design、Deepening 与 Design It Twice 的有效设计方法重组为 software-development 的 design-and-implementation.md，以中文统一表达业务职责、调用方契约、封装与复杂性归属，以及存在实质取舍时的方案比较；三个上游文件不再逐字分发。",
-        "生产职责与运行契约决定依赖和接口边界，测试利用既有边界；不保留以测试替身或测试便利强制新增接口的要求。improve-codebase-architecture 的引用、术语与后续设计和实现入口同步到这套方法，原有探索与视觉比较流程继续保留。",
-        "Wayfinder and architecture scanning support implicit invocation, existing tools, local records, and current authorization.",
-        "Local tracker is a local adaptation of the upstream local Markdown tracker; metadata and owner-skill integration are local.",
-        "Named skill invocation replaces installation-path references; substantial independent investigation retains sub-agent workflows with bounded briefs and lead verification. Material design alternatives are compared using the software-development design method. The setup skill is not installed or required."
-      ]
-    },
-    {
-      "source": "https://github.com/mattpocock/skills",
-      "revision": "3cca18b368ae95cdbdebbff572ccafa662551015",
-      "files": [
-        {
-          "upstream": "skills/engineering/diagnosing-bugs/SKILL.md",
-          "destination": "skills/systematic-debugging/references/diagnostic-experiments.md"
-        }
-      ],
-      "modifications": [
-        "参考上游的对照、重放、缩减输入、可核实假设、临时观测与清理方法，以自然中文按证据缺口重新组织；不再逐字分发原阶段、列表或摘录。",
-        "主稿从应有业务结果的依据、真实处理过程中的偏离和关键证据缺口出发调查，保留只诊断、无法复现仍可调查、无需修改代码与证据不足的有效结果。",
-        "方法按需读取，已有源码、配置和记录足够时直接收敛；去掉固定阶段顺序、方法优先排名、必须复现和最小化、先失败测试及优化反馈循环的要求。",
-        "保留敏感信息处理、原始证据与完整问题回查、临时痕迹清理，以及用户要求保留的可重跑诊断产物。",
-        "需要代码修复时实际进入 software-development 完成设计、实现、必要验证、独立审查与交付；运行恢复沿对应操作能力执行，分别说明恢复结果与根因证据。"
-      ],
-      "localConnections": [
-        "需要选择对照、构造重放、缩小触发范围、比较版本或增加观测时，读取[按证据缺口选择调查方法](references/diagnostic-experiments.md)，只使用当前需要的部分。",
-        "采用缩减场景定位后，修复还应回查原始完整问题；代码修复在开发流程中完成这项验证。"
-      ]
-    },
-    {
-      "source": "https://github.com/mattpocock/skills",
-      "revision": "3cca18b368ae95cdbdebbff572ccafa662551015",
-      "files": [
-        {
-          "upstream": "skills/productivity/to-questionnaire/SKILL.md",
-          "destination": "skills/deep-discussion/references/questionnaire.md",
-          "sourceSha256": "b5eb929842ee0e93d867c5e906d183d350f2f2d149eaeaa86967d94d8eda1d3b",
-          "excerpts": [
-            {
-              "startLine": 7,
-              "endLine": 9,
-              "sha256": "16831cd8db5ddb99bb30ee4ccda3fe538bf0f508589d0c45aea935d8fb1e6a5d"
-            },
-            {
-              "startLine": 18,
-              "endLine": 34,
-              "sha256": "caa784a9715a0a33b7ca7aa89431146236d76183448bccfe64f13162f00a73a6"
-            },
-            {
-              "startLine": 38,
-              "endLine": 54,
-              "sha256": "7d311e3eb577086be1e6feea7e456ce60eae88a75018de879893e03c9e695a1f"
-            }
-          ]
-        }
-      ],
-      "modifications": [
-        "Preserves the upstream questionnaire workflow, recipient knowledge-gap focus, completion criteria, document structure and question example; removes standalone skill frontmatter.",
-        "Replaces only four passages: reuses known recipient context and intended outcomes instead of two mandatory interviews, follows existing document ownership, and includes deadlines only when agreed while labeling effort estimates.",
-        "Adds one local introduction for evidence reuse, sending authorization and returning answers to the discussion; the existing deep-discussion workflow owns evidence investigation and document lifecycle.",
-        "Adds a natural-language discovery branch and one on-demand resource pointer to deep-discussion; its other main-file prose and existing references remain unchanged."
-      ],
-      "localConnections": [
-        "需要向掌握信息的其他人收集答案以推进当前决定时，读取[对外确认问卷](references/questionnaire.md)，整理对方能回答的信息缺口。"
       ]
     }
   ]

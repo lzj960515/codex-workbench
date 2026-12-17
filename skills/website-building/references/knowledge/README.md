@@ -12,7 +12,7 @@
 6. 只使用知识库已经保存的事实与步骤；
 7. 知识库缺少的参数写为缺口；
 8. 回答优先给出操作顺序、判断分支、停止条件和输出模板；
-9. 省略聊天人物、日期、消息引用和来源说明；
+9. 通用资料只保留可公开复用的方法。业务证据、公开链接、观察时间和口径保存在项目中。
 10. 时效信息在实际执行前复核当前产品、价格、政策和审核要求。
 
 ## 按任务进入
@@ -53,7 +53,7 @@
 - [安全、内容审核与平台风险](playbooks/security-compliance-and-platform-risk.md)：支付校验、NSFW、UGC、Safe Browsing、商标和平台审核。
 - [数据分析与持续迭代](playbooks/analytics-and-iteration.md)：事件、漏斗、来源、实验、版本、自动迭代和复盘模板。
 - [AI 辅助建站与团队执行](playbooks/ai-assisted-execution.md)：规划、开发、浏览器、MCP、自动迭代和多 Agent 分工。
-- [研究与分析工具手册](tools/research-and-analysis-tools.md)：Google 搜索、Google Trends、AITDK、Similarweb、Semrush、Ahrefs、GSC 和 SEO Agent 的输入与输出。
+- [研究与分析工具手册](tools/research-and-analysis-tools.md)：Google 搜索、Google Trends、AITDK、Similarweb、Semrush、Ahrefs、GSC 和其他 SEO 工具的输入与输出。
 
 ## 案例库
 

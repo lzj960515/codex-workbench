@@ -83,4 +83,4 @@ python3 <writing-for-ai>/scripts/codex_skill_eval.py \
 
 这是发现配置隔离，不是读取权限隔离。具有文件读取能力的 Agent 仍可能访问其他目录；检查轨迹，越过快照取得原版或评分材料的试验不能用于归因。所有副本按用户 Skill 发现，插件命名空间和项目/插件优先级不完全重现；依赖该优先级的故障要另做原生发现测试。
 
-协议来源：[Codex App Server](https://developers.openai.com/codex/app-server) 的 `skills/list`、`skills/extraRoots/set`、`thread/start` 和 `turn/start`；调用设置见 [Agent Skills](https://developers.openai.com/codex/skills)。实际接口以当前 CLI 返回和发现检查为准。
+运行前按当前 CLI 核实 `skills/list`、`skills/extraRoots/set`、`thread/start` 和 `turn/start` 的支持情况，并检查实际发现的技能。

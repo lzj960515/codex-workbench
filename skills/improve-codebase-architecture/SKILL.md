@@ -37,7 +37,7 @@ Then walk the selected code paths. For a broad scan with substantial independent
 
 For several candidates or complex comparisons, write an HTML report in the project's temporary-artifact location and show it with the available file or browser viewer. Follow the project's storage convention; otherwise use `tmp/YYYY-MM-DD-architecture-review.html`. For a small comparison, present the same evidence and a before/after diagram directly in the response. Use the user's language.
 
-The HTML report uses **Tailwind via CDN** for layout and styling, and **Mermaid via CDN** for diagrams where a graph/flow/sequence reliably communicates the structure. Mix Mermaid with hand-crafted CSS/SVG visuals: use Mermaid when relationships are graph-shaped (call graphs, dependencies, sequences), and hand-built divs/SVG when you want something more editorial (mass diagrams, cross-sections, collapse animations). Each candidate gets a **before/after visualisation**. Be visual.
+生成可离线打开的单文件 HTML。每个候选都给出调整前后的对照图，使用内嵌样式、原生 HTML 与 SVG 表达调用关系、模块层级和时序。
 
 For each candidate, render a card with:
 

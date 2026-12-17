@@ -167,7 +167,7 @@ python3 <writing-for-ai>/eval-viewer/generate_review.py \
 4. 保留 held-out 用例，按测试集结果选择 description，避免只拟合训练问题。
 5. 更新后重新验证正文能力和相邻 Skill 边界。
 
-这些脚本源自 Claude Skill Creator，运行前检查其 CLI、认证和模型依赖是否适合当前环境。不可用时保留相同评测语义，使用当前平台的 Fresh Agent 能力执行。
+运行前核对 CLI、认证和模型依赖。缺少运行条件时，在当前平台用独立会话执行同一组任务并沿用评分标准。
 
 ## 8. 平台适配
 

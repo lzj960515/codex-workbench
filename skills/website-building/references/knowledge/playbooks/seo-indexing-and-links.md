@@ -500,11 +500,11 @@ GSC 查询：
 
 ## 二十三、补充页面与迁移规则
 
-### Schema.org 类型与验证
+### 结构化数据类型与验证
 
 - 通用类型：`Article`、`Organization`、`WebSite`、`BreadcrumbList`、`FAQPage`、`HowTo`、`Person`、`ImageObject`。
 - 专属类型：`JobPosting`、`Dataset`、`DiscussionForumPosting`、`Quiz`、`MathSolver`、`SoftwareApplication`、`Event`。
-- AI 生成复杂 Schema 后，结合 Schema.org 文档、Google Rich Results Test 和 Schema Markup Validator 检查。
+- AI 生成复杂结构化数据后，用 Schema Markup Validator 检查类型和属性，再用 Google Rich Results Test 验证富媒体搜索结果资格。
 
 ### DMCA 换域名与搜索迁移
 

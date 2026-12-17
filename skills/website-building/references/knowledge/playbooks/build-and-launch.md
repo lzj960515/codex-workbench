@@ -84,7 +84,7 @@ IndexNow 加速 ChatGPT 流量属于实验假设。实验记录包含上线、In
 1. 把 `ads.txt` 放到站点根路径；
 2. Astro 项目放在 `public/`；
 3. 构建并部署；
-4. 浏览器访问 `https://域名/ads.txt` 验证。
+4. 在浏览器中访问站点根目录的 `/ads.txt`，核对内容。
 
 ### AdSense 提交前页面检查
 
