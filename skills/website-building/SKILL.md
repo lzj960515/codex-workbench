@@ -24,7 +24,7 @@ description: 规划、制作、重整、上线网站或持续经营已上线网�
 
 ## 2. 按任务读取详细方法
 
-以下方法随包提供，无需另外安装 Skill、插件或 MCP。默认使用用户提供的资料、获准访问的项目文件和公开页面。涉及 GSC、GA4、GTM、Cloudflare 或支付后台时，先读[账号接入与权限](references/service-access.md)。只读分析限于获准查看的数据。配置变更、部署、对外提交和资金操作分别核对授权。未接入时继续本地检查，列出缺少的证据和待验证结果。
+以下方法随包提供，无需另外安装 Skill、插件或 MCP。默认使用用户提供的资料、获准访问的项目文件和公开页面。涉及 GSC、GA4、GTM、PVUV、Cloudflare 或支付后台时，先读[账号接入与权限](references/service-access.md)。只读分析限于获准查看的数据。配置变更、部署、对外提交和资金操作分别核对授权。未接入时继续本地检查，列出缺少的证据和待验证结果。
 
 完整网站建设，或任务涉及需求发现、产品页面、SEO、GEO、付费增长、变现、基础设施、风险与持续迭代时，先读取[网站建设知识库](references/knowledge/README.md)，按其中的任务入口选择 Playbook，再按需读取工具手册、References 和 Cases。只加载当前决定需要的文件。
 
@@ -41,7 +41,7 @@ description: 规划、制作、重整、上线网站或持续经营已上线网�
 | 技术 SEO 诊断 | [搜索基础](references/launch-checklist.md#5-搜索基础)与[抓取和渲染](references/knowledge/playbooks/seo-indexing-and-links.md#八抓取与渲染) | 从响应、渲染、可索引性到实际收录，定位最先出现问题的环节 |
 | 关键词、搜索页面或获客选择 | [关键词发现、证据与页面选择](references/keywords.md) | 优先搜索意图、承接页面和投入理由 |
 | AI 搜索与可引用内容 | [AI 搜索与可引用内容](references/geo.md) | 影响 AI 理解、引用和访问的内容 |
-| GA4 报表、埋点、激活、成交与收入 | [测量与收入](references/measurement.md) | 对齐资源、时间窗和事件，按同一批用户核对漏斗与订单 |
+| GA4、PVUV、埋点、漏斗、访客轨迹与收入 | [测量与收入](references/measurement.md) | 用现有事件配置漏斗，复核流失路径、激活和成交 |
 | 需要方法的具体应用与写法 | [参考案例](references/examples.md) | 按当前问题选读视觉方向、指南教学或模板与动作的应用 |
 
 ## 3. 建立网站的决定顺序
