@@ -78,3 +78,14 @@
 | --- | --- | --- | --- | --- | --- |
 
 正文解释主定位、首批具体任务与暂缓项，给出文案反推结论、缺口和下一验证动作。完整表与原始证据放在目标项目。
+
+## 来源
+
+工具套餐、额度和方法在使用时复核：
+
+- [Google 历史指标](https://support.google.com/google-ads/answer/3022575)
+- [Google Trends 数据常见问题](https://support.google.com/trends/answer/4365533)
+- [Google 对 meta keywords 的说明](https://developers.google.com/search/blog/2009/09/google-does-not-use-keywords-meta-tag)
+- [Ahrefs 免费 KD 与方法](https://ahrefs.com/keyword-difficulty/)
+- [Ahrefs Keywords Explorer API](https://docs.ahrefs.com/en/api/reference/keywords-explorer/get-overview)
+- [Ahrefs MCP](https://docs.ahrefs.com/en/mcp/docs/introduction)

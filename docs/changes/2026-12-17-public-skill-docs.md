@@ -1,7 +1,6 @@
 # 技能文档的公开范围
 
-公开文档保留可复用的方法、示例和实际运行条件。[网站建设](../../skills/website-building/SKILL.md)用通用任务说明工具的选择和判断标准。[深度讨论](../../skills/deep-discussion/SKILL.md)用预约和对账场景说明术语、取舍和确认记录，原有参考路径保持可用。
+2026-12-18 修正了前一天对清理范围的理解。公开版本隐去私人身份、材料渠道和自有技能的来源记录。判断依据是这段文字或链接的用途。
 
-[写作评估](../../skills/writing-for-ai/references/evaluation-design.md)保留评估标准和运行条件。仓库的外部工具清单只列单独安装的内容，旧技能名称继续用于安装迁移。
-
-架构比较报告和写作评估页面使用内嵌样式与本机字体。评估页面使用本机已有的 `openpyxl` 读取表格，公式按表达式显示。缺少预览条件时仍可下载原文件。
+- 读者用来安装工具、核对规则、运行代码或复现实例的内容应保留。例如 [架构报告模板](../../skills/improve-codebase-architecture/HTML-REPORT.md) 中的渲染依赖、[关键词指南](../../skills/website-building/references/keywords.md) 中的指标文档和[独立技能清单](../../manifests/third-party-skills.json) 中的安装地址。
+- 示例包含私人标识时，只替换对应标识。保留接口、操作步骤、样本量、统计口径和适用条件。

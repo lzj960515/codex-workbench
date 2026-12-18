@@ -32,7 +32,7 @@
 
 | 环节 | 已使用过的选择 |
 | --- | --- |
-| 模板 | ShipAny TanStack、TanStarter、Nexty、MKSAAS、自建模板 |
+| 模板 | ShipAny TanStack、tanstarter.dev、Nexty.dev、MKSAAS、自建模板 |
 | 托管 | Vercel、Cloudflare、Dokploy、Railway、VPS |
 | 数据库 | Supabase、D1、Neon、自建 PostgreSQL |
 | 登录 | Supabase Auth、Clerk、Better Auth、自建 |
@@ -43,7 +43,18 @@
 
 ## 三、域名后缀
 
-选择后缀时比较用户熟悉程度、注册条件、续费成本与可用名称。评估不同后缀网站的表现时，先按站型、市场和上线时间分组，再比较流量中位数，单独记录极端值。
+14 期新站排名中，每期前 20 名合计覆盖 278 个站、37 种后缀：
+
+- `.com` 100 个，占 36%；
+- `.org` 56 个，占 20%；
+- `.net` 29 个，占 10%；
+- `.app` 22 个，占 8%；
+- `.ai` 与 `.io` 各 4 个；
+- 其余 31 种合计 63 个，占 23%。
+
+14 个第一名中，`.com` 6 个、`.org` 3 个、`.net` 3 个、`.app` 1 个、`.run` 1 个。六类主流后缀网站 UV 中位数为 2.2 万，其他后缀中位数为 1.0 万。
+
+冷门后缀的高流量样本包括：`.one` 236 万 UV、`.life` 21 万、`.wiki` 18.3 万、`.run` 14.5 万、`.xyz` 12 万。
 
 ### 按站型选择
 
@@ -51,7 +62,7 @@
 - 游戏攻略或资讯：`.com` 或 `.org`；
 - 普通工具：`.com`，其次 `.org`、`.net` 或 `.app`；
 - AI 工具：`.com`、`.net` 或 `.org`，预算充足再选 `.ai`；
-- 内容资讯可选 `.com`、`.net` 或 `.org`。
+- 内容资讯：`.com`、`.net`、`.org` 都有上榜样本；
 - 品牌站或 SaaS：先用可注册后缀，产生收入后升级 `.com`；
 - 国别或小语种：通用后缀配目标语言，国别域名核实实名认证。
 
@@ -256,7 +267,7 @@ Clerk 超过一万用户后涉及付费。一种选择是在业务真正拥有�
 - `cloudmail`；
 - `cloudflare/agentic-inbox`；
 - Mailu；
-- 支持 SDK 的邮件服务，用于 SDK、邮箱登录、密码重置和 Better Auth 集成。
+- `flowmails.net`，用于 SDK、邮箱登录、密码重置和 Better Auth 集成。
 
 额度、价格和项目状态按使用时复核。
 

@@ -1,49 +1,79 @@
 {
   "schemaVersion": 1,
-  "description": "单独安装的技能名称和使用范围，供安装前核对。",
+  "description": "Upstream Skills used alongside Codex Workbench but not redistributed by this repository.",
   "skills": [
     {
       "name": "find-skills",
+      "source": "https://github.com/vercel-labs/skills",
+      "path": "skills/find-skills",
       "scope": "archived"
     },
     {
       "name": "shadcn",
+      "source": "https://github.com/shadcn/ui",
+      "path": "skills/shadcn",
       "scope": "project"
     },
     {
       "name": "ai-sdk",
+      "source": "https://github.com/vercel/ai",
+      "path": "skills/use-ai-sdk",
       "scope": "project"
     },
     {
       "name": "voltagent-best-practices",
+      "source": "https://github.com/voltagent/skills",
+      "path": "skills/voltagent-best-practices",
       "scope": "project"
     },
     {
       "name": "voltagent-docs-bundle",
+      "source": "https://github.com/voltagent/skills",
+      "path": "skills/voltagent-docs-bundle",
       "scope": "project"
     },
     {
       "name": "ai-elements",
+      "source": "https://github.com/vercel/ai-elements",
+      "path": "skills/ai-elements",
       "scope": "project"
     },
     {
       "name": "e2b-sandbox",
+      "source": "https://github.com/computesdk/sandbox-skills",
+      "path": "skills/e2b-sandbox",
       "scope": "archived"
     },
     {
       "name": "agently-mail",
+      "source": "https://agent.qq.com/.well-known/skills/agently-mail/SKILL.md",
+      "path": "SKILL.md",
       "scope": "archived"
     }
   ],
   "relatedProjects": [
     {
       "name": "Codrive",
+      "source": "https://github.com/lzj960515/codrive",
       "skills": [
         "codrive-control",
         "codrive-forge",
         "codrive-task",
         "codrive-work"
       ]
+    }
+  ],
+  "officialBundles": [
+    {
+      "name": "Anthropic artifact Skills",
+      "source": "https://github.com/anthropics/skills",
+      "skills": [
+        "docx",
+        "pdf",
+        "pptx",
+        "xlsx"
+      ],
+      "note": "Obtain these Skills from their official distribution. Their implementation is not copied here."
     }
   ]
 }
