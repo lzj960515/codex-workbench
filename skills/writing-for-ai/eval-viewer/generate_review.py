@@ -9,8 +9,7 @@ Usage:
     python generate_review.py <workspace-path> [--port PORT] [--skill-name NAME]
     python generate_review.py <workspace-path> --previous-feedback /path/to/old/feedback.json
 
-The viewer uses the Python stdlib. If openpyxl is available, it also previews
-spreadsheet cells offline. The original file remains available for download.
+No dependencies beyond the Python stdlib are required.
 """
 
 import argparse
@@ -24,10 +23,8 @@ import subprocess
 import sys
 import time
 import webbrowser
-from contextlib import closing
 from functools import partial
 from http.server import HTTPServer, BaseHTTPRequestHandler
-from io import BytesIO
 from pathlib import Path
 
 # Files to exclude from output listings
@@ -157,23 +154,6 @@ def build_run(root: Path, run_dir: Path) -> dict | None:
     }
 
 
-def spreadsheet_preview(raw: bytes) -> list[dict]:
-    """Render cell contents as text without following links or running formulas."""
-    from openpyxl import load_workbook
-
-    with closing(load_workbook(BytesIO(raw), read_only=True, keep_links=False)) as book:
-        return [
-            {
-                "name": sheet.title,
-                "rows": [
-                    ["" if value is None else str(value) for value in row]
-                    for row in sheet.iter_rows(values_only=True)
-                ],
-            }
-            for sheet in book.worksheets
-        ]
-
-
 def embed_file(path: Path) -> dict:
     """Read a file and return an embedded representation."""
     ext = path.suffix.lower()
@@ -212,22 +192,30 @@ def embed_file(path: Path) -> dict:
             "type": "pdf",
             "data_uri": f"data:{mime};base64,{b64}",
         }
-
-    try:
-        raw = path.read_bytes()
-    except OSError:
-        return {"name": path.name, "type": "error", "content": "(Error reading file)"}
-
-    b64 = base64.b64encode(raw).decode("ascii")
-    file = {"name": path.name, "mime": mime, "data_uri": f"data:{mime};base64,{b64}"}
-    if ext == ".xlsx":
+    elif ext == ".xlsx":
         try:
-            return {**file, "type": "xlsx", "sheets": spreadsheet_preview(raw)}
-        except ImportError:
-            pass
-        except Exception as error:
-            print(f"Skipping spreadsheet preview for {path.name}: {error}", file=sys.stderr)
-    return {**file, "type": "binary"}
+            raw = path.read_bytes()
+            b64 = base64.b64encode(raw).decode("ascii")
+        except OSError:
+            return {"name": path.name, "type": "error", "content": "(Error reading file)"}
+        return {
+            "name": path.name,
+            "type": "xlsx",
+            "data_b64": b64,
+        }
+    else:
+        # Binary / unknown — base64 download link
+        try:
+            raw = path.read_bytes()
+            b64 = base64.b64encode(raw).decode("ascii")
+        except OSError:
+            return {"name": path.name, "type": "error", "content": "(Error reading file)"}
+        return {
+            "name": path.name,
+            "type": "binary",
+            "mime": mime,
+            "data_uri": f"data:{mime};base64,{b64}",
+        }
 
 
 def load_previous_iteration(workspace: Path) -> dict[str, dict]:
@@ -296,7 +284,7 @@ def generate_html(
     if benchmark:
         embedded["benchmark"] = benchmark
 
-    data_json = json.dumps(embedded).replace("<", r"\u003c")
+    data_json = json.dumps(embedded)
 
     return template.replace("/*__EMBEDDED_DATA__*/", f"const EMBEDDED_DATA = {data_json};")
 

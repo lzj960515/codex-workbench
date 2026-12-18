@@ -69,7 +69,7 @@
 
 ### 查询
 
-在 Google 透明度报告中打开“安全浏览”的网站状态检查，输入待查网址并核对风险提示。
+入口：`https://transparencyreport.google.com/safe-browsing/search`
 
 新站数据可能延迟同步。
 

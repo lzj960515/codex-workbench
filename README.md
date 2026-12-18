@@ -7,7 +7,7 @@
 - `AGENTS.md`：用户级偏好、目标与授权边界、修改原则、工程约束及长任务协作规则。
 - `hooks/task-handoff/`：上下文接近压缩时提醒更新任务状态，压缩后提醒恢复工作上下文。
 - `skills/`：自己维护的通用 Skills。
-- `manifests/third-party-skills.json`：单独安装的第三方 Skills 与相关项目。
+- `manifests/third-party-skills.json`：单独安装的第三方 Skills、文档工具与相关项目的安装来源和路径。
 
 仓库不包含项目业务资料、邮箱联系人、费用统计工具、访问令牌或本机绝对路径。
 
@@ -80,6 +80,8 @@ python3 scripts/install.py --skills-mode copy --agents-mode copy
 
 知识维护统一由 `knowledge-maintenance` 承担，源码概览、机制讲解和演进研究按问题读取。目录采用逐层 `README.md` 与独立 `changes/`；采用范围见[知识维护整合记录](docs/changes/2026-11-05-knowledge-maintenance-ea0ad5b7.md)。
 
+`deep-discussion` 的参考文件覆盖追问、领域建模和对外问卷。需要正式规格时，`deep-discussion` 和 `wayfinder` 按名称使用 `to-spec` 的规格模板与原型决策表达。
+
 ## Hooks 清单
 
 当前仓库收录一套 [`task-handoff`](hooks/task-handoff/) Hook，用于在长任务中保存和恢复工作上下文。
@@ -91,3 +93,7 @@ python3 scripts/install.py --skills-mode copy --agents-mode copy
 | `SessionStart`（`compact`） | 上下文压缩完成后 | 提醒先读取任务状态文件，再结合 Git 状态和差异恢复工作。 |
 
 同一个用户任务只提醒一次；并行工具回调会合并为一次提醒，下一条用户消息开始新的提醒周期。
+
+## 第三方工具与技能
+
+[第三方清单](manifests/third-party-skills.json)列出单独安装的技能、Codrive 和文档处理工具。按名称查找对应仓库和安装路径。

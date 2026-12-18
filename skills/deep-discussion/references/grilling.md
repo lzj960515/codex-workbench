@@ -1,22 +1,11 @@
-# 决策树追问
+Interview the user relentlessly until you reach a shared understanding of the current goal. Map this as a **design tree**: every decision branches into the decisions that hang off it. Include branches that can change the agreed outcome or its necessary constraints; keep optional extensions separate.
 
-先想象两种相反的回答。如果给用户的建议、可交付结果和风险都一样，省去这道题。把精力放在会使方案分开的那一步。
+Work the tree in **rounds**. The **frontier** is every decision whose prerequisites are already settled: the questions you can ask _now_ without guessing at answers you haven't heard yet. Choose the next consequential frontier decision and make the user's contribution concrete: what needs deciding, why the answer matters, and what experience or preference they can contribute. Group independent questions only when they remain comfortable to answer together. Then use the answers to determine the next dependent round.
 
-## 从一次使用走到分歧
+Fit the question to the decision. For a trade-off, explain the meaningful alternatives and your recommendation. For a user's experience or intent, invite a concrete example. Present the specific question alongside the reasoning it resolves so the user can respond without having to infer their role from an analysis outline. Number several independent questions when it helps readability; use ordinary conversation for a single issue.
 
-选一个有代表性的任务，讲清谁在什么条件下做什么，完成后要看到什么。沿着这条路径找到最早的分歧。对于每个分歧，先查当前约定、实际行为和已经做过的决定。独立且耗时的调查可以并行委派，带回证据再判断。调查期间继续处理互不影响的选择。
+Each round the user answers reshapes the tree: settled decisions push the frontier outward and unblock questions that depended on them. Recompute the frontier and ask the next round. A question whose answer depends on another question still open in this round belongs to a _later_ round, not this one.
 
-例如，想把个人费用脚本做成工具时，先看它现在能回答什么。若已有按日账单，个人核账就能从定位异常支出开始。团队报销还要解决费用归属和谁有权查看明细。先请用户回忆最近一次核账经历。
+Finding _facts_ is your job, never the user's. Look up facts from the environment before asking the user. Delegate a substantial, self-contained investigation to a sub-agent when it can proceed alongside other useful discussion or investigation. Give it the question and required evidence; verify its findings before using them to settle a prerequisite. Answer small lookups directly. An investigation still in progress is an unsettled prerequisite, so only its dependent questions wait; discuss independent questions meanwhile. The user owns goals, preferences, and consequential trade-offs. Carry forward their settled decisions; choose reversible implementation details within the agreed scope yourself.
 
-> 我建议先做个人核账，现有明细就能用来找出异常支出。回想最近一次翻账单，你最想当场查清哪件事？
-
-若回答是“上周三为什么花了两倍的钱”，下一步查成本明细能分到哪个层级。若回答是“财务退回了申请”，先弄清退回理由。等服务对象明确后再讨论是否需要审批。两条路径可以共享账单调查。
-
-## 根据回答继续
-
-- 用户说出新事实时，核对适用范围，修正受影响的判断。用户没提到的部分保留为未知。
-- 用户要比较方案时，用同一个场景说明每个选择的收益、损失和恢复办法。给出推荐，指出哪些情况会改变推荐。
-- 用户描述体验时，用一个具体时刻让对方判断。例如访谈中整理出一条推断，问“你更想当场纠正它，还是聊完这个话题再一起看？”访谈方法的研究留给 Agent。
-- 多个选择互相独立、回答负担轻时可以合问。遇到前一个回答会改变后一个问题的情况，先等前一个回答。
-
-每轮只更新受影响的分支。关键选择已有结论时，说明可以继续的工作。其余事项写明缺哪条证据、谁能提供、何时会影响决定。只讨论时在这里收束，已获执行授权时继续处理已定范围。
+The discussion is done when every consequential branch within the current goal is settled or has an explicit unresolved assumption and validation point. Summarize the decisions and remaining uncertainty. Continue within the user's existing authorization; bring genuinely new consequential choices back to them.
