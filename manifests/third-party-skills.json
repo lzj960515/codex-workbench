@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "description": "Upstream Skills used alongside Codex Workbench but not redistributed by this repository.",
+  "description": "单独安装的技能和工具包含安装路径。随仓库分发的技能记录本地文件、适用范围与调用关系。",
   "skills": [
     {
       "name": "find-skills",
@@ -74,6 +74,116 @@
         "xlsx"
       ],
       "note": "Obtain these Skills from their official distribution. Their implementation is not copied here."
+    }
+  ],
+  "bundledSkills": [
+    {
+      "name": "writing-for-ai",
+      "localPath": "skills/writing-for-ai",
+      "modifications": [
+        "把面向 AI 的内容写作、技能封装和规则组织放在同一个入口。",
+        "按信息层级设计读取入口，就近放置相关知识，每项事实保留一个权威位置。",
+        "Skill 封装、规则文档和信息组织方法按需读取，名称与 description 覆盖 Skill、AGENTS.md、CLAUDE.md、提示词与供 AI 查阅的文档。",
+        "保留工程、评测工具及回归用例，覆盖代表性写作场景。"
+      ]
+    },
+    {
+      "name": "to-spec",
+      "localPath": "skills/to-spec",
+      "modifications": [
+        "Preserves the seven-section specification template, implementation-decision categories, and prototype decision snippets.",
+        "Enables natural-language invocation and creation or revision from existing conversations and linked decision records.",
+        "Uses existing document ownership and explicit draft status instead of setup dependencies, automatic tracker publication, or ready-for-agent labels.",
+        "Constrains stories and acceptance criteria to confirmed decisions and existing contracts; records reuse evidence and explicit data-model approval separately from proposals and prototype artifacts.",
+        "Selects evidence-based public testing boundaries without a fixed count or routine user approval; deep-discussion and wayfinder invoke this skill by name."
+      ]
+    },
+    {
+      "name": "prototype",
+      "localPath": "skills/prototype",
+      "modifications": [
+        "Preserves the SKILL.md, LOGIC.md and UI.md structure, interactive single-file logic demonstrations, and in-context UI variant comparisons.",
+        "Replaces blanket test prohibitions with direct checks proportionate to the experiment, and distinguishes model observations from real-system evidence.",
+        "Gates the complete UI experiment behind explicit development preview while preserving normal page rendering.",
+        "Records observations and actual user decisions in existing records; implementation, commits and external updates follow current task authorization.",
+        "Uses frontend-design by name within the prototype scope and existing design system.",
+        "Disables Codex implicit invocation at the user request; explicit $prototype invocation remains available. No automatic calls are added to deep-discussion or wayfinder."
+      ]
+    }
+  ],
+  "bundledReferences": [
+    {
+      "files": [
+        {
+          "destination": "skills/deep-discussion/references/grilling.md"
+        },
+        {
+          "destination": "skills/deep-discussion/references/domain-modeling.md"
+        },
+        {
+          "destination": "skills/deep-discussion/references/CONTEXT-FORMAT.md"
+        },
+        {
+          "destination": "skills/deep-discussion/references/ADR-FORMAT.md"
+        },
+        {
+          "destination": "skills/software-development/references/design-and-implementation.md"
+        },
+        {
+          "destination": "skills/wayfinder/SKILL.md"
+        },
+        {
+          "destination": "skills/improve-codebase-architecture/SKILL.md"
+        },
+        {
+          "destination": "skills/improve-codebase-architecture/HTML-REPORT.md"
+        },
+        {
+          "destination": "skills/wayfinder/references/local-tracker.md"
+        }
+      ],
+      "modifications": [
+        "Grilling and domain modeling become references of deep-discussion, with existing document ownership and collaboration rules.",
+        "software-development 的 design-and-implementation.md 说明业务职责、调用方契约、封装与复杂性归属，遇到实质取舍时比较方案。",
+        "生产职责与运行契约决定依赖和接口边界，测试利用既有边界；不保留以测试替身或测试便利强制新增接口的要求。improve-codebase-architecture 的引用、术语与后续设计和实现入口同步到这套方法，原有探索与视觉比较流程继续保留。",
+        "Wayfinder and architecture scanning support implicit invocation, existing tools, local records, and current authorization.",
+        "本地决策跟踪使用项目自己的元数据和所属技能。",
+        "Named skill invocation replaces installation-path references; substantial independent investigation retains sub-agent workflows with bounded briefs and lead verification. Material design alternatives are compared using the software-development design method."
+      ]
+    },
+    {
+      "files": [
+        {
+          "destination": "skills/systematic-debugging/references/diagnostic-experiments.md"
+        }
+      ],
+      "modifications": [
+        "按证据缺口选择对照、重放、缩减输入、验证假设、临时观测和清理方法。",
+        "主稿从应有业务结果的依据、真实处理过程中的偏离和关键证据缺口出发调查，保留只诊断、无法复现仍可调查、无需修改代码与证据不足的有效结果。",
+        "方法按需读取，已有源码、配置和记录足够时直接收敛；去掉固定阶段顺序、方法优先排名、必须复现和最小化、先失败测试及优化反馈循环的要求。",
+        "保留敏感信息处理、原始证据与完整问题回查、临时痕迹清理，以及用户要求保留的可重跑诊断产物。",
+        "需要代码修复时实际进入 software-development 完成设计、实现、必要验证、独立审查与交付；运行恢复沿对应操作能力执行，分别说明恢复结果与根因证据。"
+      ],
+      "localConnections": [
+        "需要选择对照、构造重放、缩小触发范围、比较版本或增加观测时，读取[按证据缺口选择调查方法](references/diagnostic-experiments.md)，只使用当前需要的部分。",
+        "采用缩减场景定位后，修复还应回查原始完整问题；代码修复在开发流程中完成这项验证。"
+      ]
+    },
+    {
+      "files": [
+        {
+          "destination": "skills/deep-discussion/references/questionnaire.md"
+        }
+      ],
+      "modifications": [
+        "问卷围绕收件人能补充的信息安排问题、完成条件和答复示例，作为深度讨论的按需材料。",
+        "复用已知的收件人背景和预期结果，沿用现有文档归属。仅在约定后写明截止日期，区分预计耗时和已定期限。",
+        "Adds one local introduction for evidence reuse, sending authorization and returning answers to the discussion; the existing deep-discussion workflow owns evidence investigation and document lifecycle.",
+        "Adds a natural-language discovery branch and one on-demand resource pointer to deep-discussion; its other main-file prose and existing references remain unchanged."
+      ],
+      "localConnections": [
+        "需要向掌握信息的其他人收集答案以推进当前决定时，读取[对外确认问卷](references/questionnaire.md)，整理对方能回答的信息缺口。"
+      ]
     }
   ]
 }

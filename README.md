@@ -7,7 +7,7 @@
 - `AGENTS.md`：用户级偏好、目标与授权边界、修改原则、工程约束及长任务协作规则。
 - `hooks/task-handoff/`：上下文接近压缩时提醒更新任务状态，压缩后提醒恢复工作上下文。
 - `skills/`：自己维护的通用 Skills。
-- `manifests/third-party-skills.json`：单独安装的第三方 Skills、文档工具与相关项目的安装来源和路径。
+- `manifests/third-party-skills.json`：第三方工具的安装信息，以及仓库内技能的文件位置和调用说明。
 
 仓库不包含项目业务资料、邮箱联系人、费用统计工具、访问令牌或本机绝对路径。
 
@@ -96,4 +96,4 @@ python3 scripts/install.py --skills-mode copy --agents-mode copy
 
 ## 第三方工具与技能
 
-[第三方清单](manifests/third-party-skills.json)列出单独安装的技能、Codrive 和文档处理工具。按名称查找对应仓库和安装路径。
+[技能清单](manifests/third-party-skills.json)列出单独安装的技能、Codrive 和文档处理工具。按名称查找对应仓库和安装路径。随仓库提供的技能可通过 `bundledSkills` 和 `bundledReferences` 查找本地文件和使用说明。
